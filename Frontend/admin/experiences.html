@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelola Pengalaman</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <h1>Kelola Pengalaman</h1>
+
+    <p>
+        <a href="/admin/dashboard">Kembali ke Dashboard</a>
+    </p>
+
+    <h2>Tambah Pengalaman</h2>
+
+    <form method="POST">
+        <div>
+            <label>Judul Pengalaman</label><br>
+            <input type="text" name="title" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Instansi / Perusahaan</label><br>
+            <input type="text" name="company">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Tanggal Mulai</label><br>
+            <input type="text" name="start_date" placeholder="Contoh: 2024">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Tanggal Selesai</label><br>
+            <input type="text" name="end_date" placeholder="Contoh: Sekarang">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Deskripsi</label><br>
+            <textarea name="description" required></textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">Tambah Pengalaman</button>
+    </form>
+
+    <hr>
+
+    <h2>Daftar Pengalaman</h2>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Judul</th>
+                <th>Instansi</th>
+                <th>Mulai</th>
+                <th>Selesai</th>
+                <th>Deskripsi</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for exp in experiences %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ exp.title }}</td>
+                <td>{{ exp.company }}</td>
+                <td>{{ exp.start_date }}</td>
+                <td>{{ exp.end_date }}</td>
+                <td>{{ exp.description }}</td>
+                <td>
+                    <a href="/admin/experiences/edit/{{ exp.id }}">Edit</a> |
+                    <a href="/admin/experiences/delete/{{ exp.id }}" onclick="return confirm('Yakin mau hapus pengalaman ini?')">Hapus</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">Belum ada data pengalaman.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

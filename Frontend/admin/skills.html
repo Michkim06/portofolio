@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelola Skill</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <h1>Kelola Skill</h1>
+
+    <p>
+        <a href="/admin/dashboard">Kembali ke Dashboard</a>
+    </p>
+
+    <h2>Tambah Skill</h2>
+
+    <form method="POST">
+        <div>
+            <label>Nama Skill</label><br>
+            <input type="text" name="name" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Level</label><br>
+            <input type="text" name="level" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Deskripsi</label><br>
+            <textarea name="description" required></textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">Tambah Skill</button>
+    </form>
+
+    <hr>
+
+    <h2>Daftar Skill</h2>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Skill</th>
+                <th>Level</th>
+                <th>Deskripsi</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for skill in skills %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ skill.name }}</td>
+                <td>{{ skill.level }}</td>
+                <td>{{ skill.description }}</td>
+                <td>
+                    <a href="/admin/skills/edit/{{ skill.id }}">Edit</a> |
+                    <a href="/admin/skills/delete/{{ skill.id }}" onclick="return confirm('Yakin mau hapus skill ini?')">Hapus</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5">Belum ada data skill.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michelle's Portfolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main/css/style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                {% if profile %}
+                    {{ profile.name }}
+                {% else %}
+                    Portofolio
+                {% endif %}
+            </a>
+
+            <nav class="nav-menu">
+                <a href="#home">Home</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#skill">Skill</a>
+                <a href="#pengalaman">Pengalaman</a>
+                <a href="#proyek">Proyek</a>
+                <a href="#kontak">Kontak</a>
+                <a href="/admin/login" class="login-btn">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-text">
+                    <span class="badge">Personal Portfolio</span>
+
+                    {% if profile %}
+                        <h1>Hi, I'm <span>{{ profile.name }}</span></h1>
+                        <h2>{{ profile.title }}</h2>
+                        <p>{{ profile.description }}</p>
+                    {% else %}
+                        <h1>Halo, saya <span>Nama Kamu</span></h1>
+                        <h2>Mahasiswa Sistem Informasi</h2>
+                        <p>Selamat datang di website portofolio saya.</p>
+                    {% endif %}
+
+                    <div class="hero-actions">
+                        <a href="#proyek" class="primary-btn">Lihat Proyek</a>
+                        <a href="#kontak" class="secondary-btn">Contact Me</a>
+                    </div>
+                </div>
+
+                <div class="hero-image">
+                    <div class="photo-card">
+                        {% if profile and profile.image_url %}
+                            <img src="{{ profile.image_url }}" alt="Foto Profil">
+                        {% else %}
+                            <div class="empty-photo">Foto Profil</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tentang" class="section about-section">
+            <div class="section-header">
+                <span>Tentang Saya</span>
+                <h2>Profil Singkat</h2>
+            </div>
+
+            <div class="about-card">
+                {% if profile %}
+                    <p>{{ profile.description }}</p>
+
+                    <div class="info-grid">
+                        <div>
+                            <small>Email</small>
+                            <strong>{{ profile.email }}</strong>
+                        </div>
+
+                        <div>
+                            <small>Telepon</small>
+                            <strong>{{ profile.phone }}</strong>
+                        </div>
+
+                        <div>
+                            <small>Alamat</small>
+                            <strong>{{ profile.address }}</strong>
+                        </div>
+                    </div>
+                {% else %}
+                    <p>Data profil belum tersedia.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section id="skill" class="section">
+            <div class="section-header">
+                <span>Kemampuan</span>
+                <h2>Skill</h2>
+            </div>
+
+            <div class="card-grid">
+                {% for skill in skills %}
+                    <div class="soft-card">
+                        <div class="card-icon">✦</div>
+                        <h3>{{ skill.name }}</h3>
+                        <p class="level">{{ skill.level }}</p>
+                        <p>{{ skill.description }}</p>
+                    </div>
+                {% else %}
+                    <p class="empty-text">Belum ada data skill.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="pengalaman" class="section experience-section">
+            <div class="section-header">
+                <span>Perjalanan</span>
+                <h2>Pengalaman</h2>
+            </div>
+
+            <div class="timeline">
+                {% for exp in experiences %}
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>{{ exp.title }}</h3>
+                            <h4>{{ exp.company }}</h4>
+                            <p class="date">{{ exp.start_date }} - {{ exp.end_date }}</p>
+                            <p>{{ exp.description }}</p>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="empty-text">Belum ada data pengalaman.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="proyek" class="section">
+            <div class="section-header">
+                <span>Portofolio</span>
+                <h2>Proyek</h2>
+            </div>
+
+            <div class="project-grid">
+                {% for project in projects %}
+                    <div class="project-card">
+                        {% if project.image_url %}
+                            <img src="{{ project.image_url }}" alt="{{ project.title }}">
+                        {% else %}
+                            <div class="project-placeholder">Project Image</div>
+                        {% endif %}
+
+                        <div class="project-body">
+                            <h3>{{ project.title }}</h3>
+                            <p>{{ project.description }}</p>
+
+                            {% if project.project_link %}
+                                <a href="{{ project.project_link }}" target="_blank">Lihat Proyek</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="empty-text">Belum ada data proyek.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="kontak" class="section contact-section">
+            <div class="section-header">
+                <span>Kontak</span>
+                <h2>Hubungi Saya</h2>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Silahkan Hubungi Saya</h3>
+                    <p>Gunakan form ini untuk mengirim pesan, pertanyaan, atau informasi terkait kerja sama dan kebutuhan akademik.</p>
+                </div>
+
+                <form action="/contact" method="POST" class="contact-form">
+                    <input type="text" name="name" placeholder="Nama kamu" required>
+                    <input type="email" name="email" placeholder="Email kamu" required>
+                    <input type="text" name="subject" placeholder="Subjek pesan" required>
+                    <textarea name="message" placeholder="Tulis pesan kamu..." required></textarea>
+                    <button type="submit">Kirim Pesan</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Portfolio Website. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
