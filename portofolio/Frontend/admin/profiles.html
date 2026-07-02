@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelola Profil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <h1>Kelola Profil</h1>
+
+    <p>
+        <a href="/admin/dashboard">Kembali ke Dashboard</a>
+    </p>
+
+    <h2>Tambah Profil</h2>
+
+    <form method="POST">
+        <div>
+            <label>Nama</label><br>
+            <input type="text" name="name" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Title</label><br>
+            <input type="text" name="title" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Deskripsi</label><br>
+            <textarea name="description" required></textarea>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Email</label><br>
+            <input type="email" name="email" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Telepon</label><br>
+            <input type="text" name="phone">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Alamat</label><br>
+            <input type="text" name="address">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Image URL</label><br>
+            <input type="text" name="image_url">
+        </div>
+
+        <br>
+
+        <button type="submit">Tambah Profil</button>
+    </form>
+
+    <hr>
+
+    <h2>Daftar Profil</h2>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Title</th>
+                <th>Email</th>
+                <th>Telepon</th>
+                <th>Alamat</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for profile in profiles %}
+            <tr>
+                <td>{{ profile.id }}</td>
+                <td>{{ profile.name }}</td>
+                <td>{{ profile.title }}</td>
+                <td>{{ profile.email }}</td>
+                <td>{{ profile.phone }}</td>
+                <td>{{ profile.address }}</td>
+                <td>
+                    <a href="/admin/profiles/edit/{{ profile.id }}">Edit</a> |
+                    <a href="/admin/profiles/delete/{{ profile.id }}" onclick="return confirm('Yakin mau hapus profil ini?')">Hapus</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7">Belum ada data profil.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

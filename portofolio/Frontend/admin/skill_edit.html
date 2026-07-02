@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Skill</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <h1>Edit Skill</h1>
+
+    <p>
+        <a href="/admin/skills">Kembali ke Kelola Skill</a>
+    </p>
+
+    <form method="POST">
+        <div>
+            <label>Nama Skill</label><br>
+            <input type="text" name="name" value="{{ skill.name }}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Level</label><br>
+            <input type="text" name="level" value="{{ skill.level }}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Deskripsi</label><br>
+            <textarea name="description" required>{{ skill.description }}</textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">Simpan Perubahan</button>
+    </form>
+
+</body>
+</html>

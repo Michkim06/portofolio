@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kelola Proyek</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <h1>Kelola Proyek</h1>
+
+    <p>
+        <a href="/admin/dashboard">Kembali ke Dashboard</a>
+    </p>
+
+    <h2>Tambah Proyek</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div>
+            <label>Judul Proyek</label><br>
+            <input type="text" name="title" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Deskripsi</label><br>
+            <textarea name="description" required></textarea>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Upload Gambar Proyek</label><br>
+            <input type="file" name="image" accept="image/*">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Image URL</label><br>
+            <input type="text" name="image_url" placeholder="Boleh kosong jika upload gambar">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Link Proyek</label><br>
+            <input type="text" name="project_link" placeholder="Contoh: https://github.com/...">
+        </div>
+
+        <br>
+
+        <button type="submit">Tambah Proyek</button>
+    </form>
+
+    <hr>
+
+    <h2>Daftar Proyek</h2>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Judul</th>
+                <th>Deskripsi</th>
+                <th>Gambar</th>
+                <th>Link Proyek</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for project in projects %}
+            <tr>
+                <td>{{ project.id }}</td>
+                <td>{{ project.title }}</td>
+                <td>{{ project.description }}</td>
+
+                <td>
+                    {% if project.image_url %}
+                        <img src="{{ project.image_url }}" width="120">
+                    {% else %}
+                        Tidak ada gambar
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if project.project_link %}
+                        <a href="{{ project.project_link }}" target="_blank">Lihat Proyek</a>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="/admin/projects/edit/{{ project.id }}">Edit</a> |
+                    <a href="/admin/projects/delete/{{ project.id }}" onclick="return confirm('Yakin mau hapus proyek ini?')">Hapus</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6">Belum ada data proyek.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

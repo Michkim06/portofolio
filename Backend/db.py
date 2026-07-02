@@ -1,3 +1,4 @@
+import ssl
 import pymysql
 from config import Config
 
@@ -32,6 +33,6 @@ def get_db_connection():
     }
 
     if Config.DB_SSL:
-        connection_options["ssl"] = {}
+        connection_options["ssl"] = ssl.create_default_context()
 
     return pymysql.connect(**connection_options)

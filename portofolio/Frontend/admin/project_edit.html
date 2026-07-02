@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Proyek</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <h1>Edit Proyek</h1>
+
+    <p>
+        <a href="/admin/projects">Kembali ke Kelola Proyek</a>
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div>
+            <label>Judul Proyek</label><br>
+            <input type="text" name="title" value="{{ project.title }}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Deskripsi</label><br>
+            <textarea name="description" required>{{ project.description }}</textarea>
+        </div>
+
+        <br>
+
+        <div>
+    <label>Upload Gambar Baru</label><br>
+    <input type="file" name="image" accept="image/*">
+</div>
+
+<br>
+
+{% if project.image_url %}
+    <div>
+        <p>Gambar saat ini:</p>
+        <img src="{{ project.image_url }}" width="200">
+    </div>
+    <br>
+{% endif %}
+
+<div>
+    <label>Image URL</label><br>
+    <input type="text" name="image_url" value="{{ project.image_url }}">
+</div>
+
+        <br>
+
+        <div>
+            <label>Link Proyek</label><br>
+            <input type="text" name="project_link" value="{{ project.project_link }}">
+        </div>
+
+        <br>
+
+        <button type="submit">Simpan Perubahan</button>
+    </form>
+
+</body>
+</html>

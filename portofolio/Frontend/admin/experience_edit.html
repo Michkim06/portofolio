@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Pengalaman</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <h1>Edit Pengalaman</h1>
+
+    <p>
+        <a href="/admin/experiences">Kembali ke Kelola Pengalaman</a>
+    </p>
+
+    <form method="POST">
+        <div>
+            <label>Judul Pengalaman</label><br>
+            <input type="text" name="title" value="{{ experience.title }}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Instansi / Perusahaan</label><br>
+            <input type="text" name="company" value="{{ experience.company }}">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Tanggal Mulai</label><br>
+            <input type="text" name="start_date" value="{{ experience.start_date }}">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Tanggal Selesai</label><br>
+            <input type="text" name="end_date" value="{{ experience.end_date }}">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Deskripsi</label><br>
+            <textarea name="description" required>{{ experience.description }}</textarea>
+        </div>
+
+        <br>
+
+        <button type="submit">Simpan Perubahan</button>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Profil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin/css/admin.css') }}">
+</head>
+<body>
+
+    <h1>Edit Profil</h1>
+
+    <p>
+        <a href="/admin/profiles">Kembali ke Kelola Profil</a>
+    </p>
+
+    <form method="POST">
+        <div>
+            <label>Nama</label><br>
+            <input type="text" name="name" value="{{ profile.name }}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Title</label><br>
+            <input type="text" name="title" value="{{ profile.title }}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Deskripsi</label><br>
+            <textarea name="description" required>{{ profile.description }}</textarea>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Email</label><br>
+            <input type="email" name="email" value="{{ profile.email }}" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label>Telepon</label><br>
+            <input type="text" name="phone" value="{{ profile.phone }}">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Alamat</label><br>
+            <input type="text" name="address" value="{{ profile.address }}">
+        </div>
+
+        <br>
+
+        <div>
+            <label>Image URL</label><br>
+            <input type="text" name="image_url" value="{{ profile.image_url }}">
+        </div>
+
+        <br>
+
+        <button type="submit">Simpan Perubahan</button>
+    </form>
+
+</body>
+</html>
